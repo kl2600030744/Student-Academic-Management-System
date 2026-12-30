@@ -1,49 +1,64 @@
 
 import { useState } from "react";
-import Header from "./components/Header";
-import StudentList from "./components/StudentList";
-import StudentDetails from "./components/StudentDetails";
-import Modal from "./components/Modal";
-import { students } from "./data/students";
 import "./App.css";
 
-export default function App() {
-  const [selectedStudent, setSelectedStudent] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+function App() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [course, setCourse] = useState("");
 
-  const openDetails = (student) => {
-    setSelectedStudent(student);
-    setIsModalOpen(true);
-  };
+  function handleSubmit(event) {
+    event.preventDefault();
 
-  const closeDetails = () => {
-    setIsModalOpen(false);
-    setSelectedStudent(null);
-  };
+    alert(
+      "Name: " + name +
+      "\nEmail: " + email +
+      "\nCourse: " + course
+    );
+  }
 
   return (
-    <>
-      <Header
-        title="Student Academic Management System"
-        total={students.length}
-      />
+    <div className="container">
+      <div className="form-box">
+        <h2>Student Registration</h2>
+        <p>Enter your academic details below</p>
 
-      <main>
-        <StudentList
-          students={students}
-          onView={openDetails}
-        />
-      </main>
+        <form onSubmit={handleSubmit}>
+          <label>Name</label>
+          <input
+            type="text"
+            placeholder="Enter your name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
 
-      <Modal
-        isOpen={isModalOpen}
-        onClose={closeDetails}
-        title="Student Details"
-      >
-        {selectedStudent && (
-          <StudentDetails student={selectedStudent} />
-        )}
-      </Modal>
-    </>
+          <label>Email</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+
+          <label>Course</label>
+          <select
+            value={course}
+            onChange={(e) => setCourse(e.target.value)}
+            required
+          >
+            <option value="">Select Course</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="IT">IT</option>
+          </select>
+
+          <button type="submit">Register</button>
+        </form>
+      </div>
+    </div>
   );
 }
+
+export default App;
